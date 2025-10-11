@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thimar_ccic_2025_g1/core/logic/dio_helper.dart';
 import 'package:thimar_ccic_2025_g1/core/logic/helper_methods.dart';
 
 part 'model.dart';
@@ -17,11 +18,13 @@ class CategoriesCubit extends Cubit<CategoriesStates> {
 
   void getData() async {
     emit(CategoriesLoadingState());
+    final res = await DioHelper.getData('categories');
 
-    final response = await Dio()
-        .get('https://thimar.amr.aait-d.com/api/categories', options: Options(headers: {'Accept-Language': navigatorKey.currentContext!.locale.languageCode}));
-    final model = CategoriesData(response.data);
-
-    emit(CategoriesSuccessState(list: model.list));
+    if (res.isSuccess) {
+      final model = CategoriesData(res.data);
+      emit(CategoriesSuccessState(list: model.list));
+    } else {
+      emit(CategoriesFailedState(exception: res.exception));
+    }
   }
 }

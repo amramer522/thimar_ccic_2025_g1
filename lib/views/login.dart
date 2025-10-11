@@ -8,10 +8,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:thimar_ccic_2025_g1/core/ui/app_logo.dart';
 import 'package:thimar_ccic_2025_g1/generated/locale_keys.g.dart';
-import 'package:thimar_ccic_2025_g1/views/login/cubit.dart';
+import 'package:thimar_ccic_2025_g1/features/login/cubit.dart';
 
-import '../../core/ui/down_timer.dart';
-import '../../core/ui/pin_code.dart';
+import '../core/ui/down_timer.dart';
+import '../core/ui/pin_code.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});

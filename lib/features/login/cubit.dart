@@ -4,6 +4,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:thimar_ccic_2025_g1/core/logic/cache_helper.dart';
+import 'package:thimar_ccic_2025_g1/core/logic/dio_helper.dart';
+import 'package:thimar_ccic_2025_g1/features/login/model.dart';
 import 'package:thimar_ccic_2025_g1/views/home/view.dart';
 import '../../core/logic/helper_methods.dart';
 import '../../main.dart';
@@ -20,25 +23,27 @@ class LoginCubit extends Cubit<LoginStates> {
 
   Future<void> sendData() async {
     emit(LoginLoadingState());
+    final res = await DioHelper.sendData('login', data: {
+      'phone': phoneController.text,
+      'password': passwordController.text,
+      'device_token': 'dssaddsadsa',
+      'type': Platform.operatingSystem,
+      'user_type': 'client',
+    });
 
-    try {
-      final resp = await Dio().post('https://thimar.amr.aait-d.com/api/login', data: {
-        'phone': phoneController.text,
-        'password': passwordController.text,
-        'device_token': 'dssaddsadsa',
-        'type': Platform.operatingSystem,
-        'user_type': 'client',
-      });
-      print(resp.data);
+    if (res.isSuccess) {
+
+      final model = UserData.fromJson(res.data).model;
+
+
+
       showMsg('تم تسجيل الدخول بنجاح');
-    } on DioException catch (ex) {
-      print(ex.response?.data);
-
-      final msg = ex.response?.data['message'];
-      showMsg(msg,isError: true);
+      CacheHelper.saveUserData= model;
+      emit(LoginSuccessState());
+      goTo(HomeView(), canPop: false);
+    } else {
+      showMsg(res.msg, isError: true);
+      emit(LoginFailedState(exception: res.exception));
     }
-    emit(LoginSuccessState());
-    pref.setBool('isLoggedIn', true);
-    goTo(HomeView(),canPop: false);
   }
 }

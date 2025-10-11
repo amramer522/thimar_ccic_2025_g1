@@ -3,26 +3,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:thimar_ccic_2025_g1/core/logic/cache_helper.dart';
 import 'package:thimar_ccic_2025_g1/features/change_theme/cubit.dart';
 import 'package:thimar_ccic_2025_g1/views/home/view.dart';
-import 'package:thimar_ccic_2025_g1/views/home/widgets/categories/cubit/cubit.dart';
-import 'package:thimar_ccic_2025_g1/views/home/widgets/products/cubit/cubit.dart';
-import 'package:thimar_ccic_2025_g1/views/home/widgets/sliders/cubit/cubit.dart';
-import 'package:thimar_ccic_2025_g1/views/login/cubit.dart';
+import 'package:thimar_ccic_2025_g1/features/login/cubit.dart';
 
 import 'core/logic/helper_methods.dart';
 import 'core/logic/theme.dart';
+import 'features/categories/cubit.dart';
+import 'features/products/cubit.dart';
+import 'features/sliders/cubit.dart';
 import 'generated/codegen_loader.g.dart';
-import 'views/login/view.dart';
-import 'views/verify_otp/view.dart';
+import 'views/login.dart';
+import 'views/verify_otp.dart';
 
-late SharedPreferences pref;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  pref = await SharedPreferences.getInstance();
-
+  await CacheHelper.init();
   runApp(
     EasyLocalization(
       supportedLocales: [Locale('en'), Locale('ar')],
@@ -40,7 +39,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = pref.getBool('isLoggedIn') ?? false;
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (BuildContext context) => SlidersCubit()),
@@ -69,8 +67,7 @@ class MyApp extends StatelessWidget {
                   themeMode: AppTheme.currentMode,
                   darkTheme: AppTheme.dark,
                   theme: AppTheme.light,
-                  // home:  LoginView(),
-                  home: isLoggedIn ? HomeView() : LoginView(),
+                  home: CacheHelper.isLoggedIn ? HomeView() : LoginView(),
                 );
               });
         }),
@@ -85,4 +82,4 @@ Localization
 Service Locator (Get-It , Kiwi)
 DioHelper
 CacheHelper
- */
+*/

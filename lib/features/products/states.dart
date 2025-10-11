@@ -4,9 +4,9 @@ class ProductsStates {}
 class ProductsLoadingState extends ProductsStates {}
 
 class ProductsFailedState extends ProductsStates {
-  final String msg;
+  final DioException? exception;
 
-  ProductsFailedState(this.msg);
+  ProductsFailedState({this.exception});
 }
 
 class ProductsSuccessState extends ProductsStates {

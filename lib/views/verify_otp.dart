@@ -6,8 +6,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:thimar_ccic_2025_g1/core/ui/app_logo.dart';
 
-import '../../core/ui/down_timer.dart';
-import '../../core/ui/pin_code.dart';
+import '../core/ui/down_timer.dart';
+import '../core/ui/pin_code.dart';
 
 class VerifyOTPView extends StatefulWidget {
   const VerifyOTPView({super.key});

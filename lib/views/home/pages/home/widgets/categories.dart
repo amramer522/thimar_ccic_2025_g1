@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thimar_ccic_2025_g1/features/categories/cubit.dart';
 import 'package:thimar_ccic_2025_g1/generated/locale_keys.g.dart';
 
-import 'cubit/cubit.dart';
 
 class Categories extends StatefulWidget {
   const Categories({super.key});

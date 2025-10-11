@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:thimar_ccic_2025_g1/features/products/cubit.dart';
 import 'package:thimar_ccic_2025_g1/generated/locale_keys.g.dart';
-import 'package:thimar_ccic_2025_g1/views/home/widgets/products/cubit/cubit.dart';
 
 class Products extends StatelessWidget {
   const Products({super.key});

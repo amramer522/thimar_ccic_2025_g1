@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:thimar_ccic_2025_g1/core/logic/cache_helper.dart';
 
 class AppTheme {
-  static bool isDark = true;
+  static bool isDark = CacheHelper.isDark;
 
   static ThemeMode get currentMode => isDark ? ThemeMode.dark : ThemeMode.light;
 

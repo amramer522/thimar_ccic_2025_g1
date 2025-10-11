@@ -8,6 +8,11 @@ class SlidersSuccessState extends SlidersStates{
   SlidersSuccessState({required this.list});
 
 }
+class SlidersFailedState extends SlidersStates{
+  final DioException? exception;
+
+  SlidersFailedState({this.exception});
+}
 
 
 class SlidersUpdateIndicatorState extends SlidersStates{}

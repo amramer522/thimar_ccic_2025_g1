@@ -1,8 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:thimar_ccic_2025_g1/features/sliders/cubit.dart';
 
-import 'cubit/cubit.dart';
 
 class Sliders extends StatefulWidget {
   const Sliders({super.key});
